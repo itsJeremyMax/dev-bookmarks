@@ -13,15 +13,15 @@ export default function Home() {
   const [newLink, setNewLink] = useState('');
   const [isAdding, setIsAdding] = useState(false);
 
-  useEffect(() => {
-    fetchBookmarks();
-  }, []);
-
   const fetchBookmarks = async () => {
     const response = await fetch('/api/bookmarks');
     const data = await response.json();
     setBookmarks(data);
   };
+
+  useEffect(() => {
+    fetchBookmarks();
+  }, []);
 
   const addBookmark = async () => {
     if (!newLink) return;
